@@ -4,7 +4,7 @@
 
 ## Live page
 
-**https://dskiad.github.io/NGLG-AITHSH/**
+**https://webappibds.github.io/NGLG-AITHSH/**
 
 (Served via GitHub Pages from the `main` branch.)
 
