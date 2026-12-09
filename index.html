@@ -635,12 +635,14 @@
           <div class="pd" style="margin-bottom:5px;"><b>E-mail:</b> <span id="p_email"></span></div>
           <div class="dl"><span><b>Τηλέφωνο Κατοικίας:</b> <span id="p_tilKat"></span></span><span class="f"></span></div>
           </div>
-        </div>
 
-        <div>
+          <!-- address sits right under contact details (not pinned to the page bottom);
+               each label gets its own dotted blank so it can be filled in by hand -->
+          <div style="margin-top:34px;">
           <div class="pdcap">Διεύθυνση Κατοικίας</div>
-          <div class="dl" style="margin-bottom:5px;"><span>Οδός: <span id="p_odos"></span> &nbsp; Αριθ.: <span id="p_arithKat"></span></span><span class="f"></span></div>
-          <div class="dl"><span>Τ.Κ.: <span id="p_takKod"></span> &nbsp; Πόλη/Συνοικία: <span id="p_poli"></span></span><span class="f"></span></div>
+          <div class="dl" style="margin-bottom:20px;"><span>Οδός:</span><span class="f" style="flex:3 1 0;padding-left:4px;"><span id="p_odos"></span></span><span style="margin-left:10px;">Αριθ.:</span><span class="f" style="flex:1 1 0;padding-left:4px;"><span id="p_arithKat"></span></span></div>
+          <div class="dl"><span>Τ.Κ.:</span><span class="f" style="flex:1 1 0;padding-left:4px;"><span id="p_takKod"></span></span><span style="margin-left:10px;">Πόλη/Συνοικία:</span><span class="f" style="flex:2 1 0;padding-left:4px;"><span id="p_poli"></span></span></div>
+          </div>
         </div>
 
         <div id="p_adoptWrap" style="display:none;border-top:1px solid #D8BE7C;padding-top:10px;">
