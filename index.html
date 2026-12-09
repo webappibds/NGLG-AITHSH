@@ -260,6 +260,58 @@
   .language-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
   .language-switch button:disabled{opacity:.7;cursor:wait;}
   .language-switch svg{width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px #0002;flex:none;}
+  /* ---------- completed field: royal-blue fill + falling wooden gavel ---------- */
+  #petitionForm .fld-done{
+    background-color:#4169E1;color:#fff;border-color:#2A4BB5;
+    transition:background-color .35s ease,color .35s ease,border-color .35s ease;
+  }
+  #petitionForm .fld-done::placeholder{color:rgba(255,255,255,.7);}
+  #petitionForm select.fld-done{
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5'><path d='M6 9l6 6 6-6'/></svg>");
+  }
+  #petitionForm select.fld-done option{color:#1B2230;background:#fff;}
+  #petitionForm input[type=date].fld-done::-webkit-calendar-picker-indicator{filter:invert(1);}
+  #petitionForm .fld-done:focus{box-shadow:0 0 0 3px rgba(65,105,225,.3);}
+  #petitionForm .fld-done.fld-hit{animation:fldHit .9s ease;}
+  @keyframes fldHit{
+    0%,52%{transform:none;}
+    56%{transform:translateY(2px) scale(.995);}
+    64%{transform:translateY(-1px);}
+    72%,100%{transform:none;}
+  }
+
+  .gavel-fx{position:absolute;z-index:9999;width:110px;height:96px;pointer-events:none;}
+  .gavel-fx .gv-block{position:absolute;left:28px;bottom:0;width:62px;height:20px;}
+  .gavel-fx .gv-gavel{
+    position:absolute;left:0;top:0;width:110px;height:80px;
+    transform-origin:96px 60px;               /* pivot at the end of the handle */
+    animation:gavelStrike .95s cubic-bezier(.45,0,.55,1) forwards;
+  }
+  .gavel-fx .gv-ring{
+    position:absolute;left:59px;bottom:16px;width:8px;height:8px;margin-left:-4px;
+    border:2px solid #F4E3B1;border-radius:50%;opacity:0;
+    animation:gavelRing .95s ease-out forwards;
+  }
+  .gavel-fx{animation:gavelFade 1.25s ease forwards;}
+  @keyframes gavelStrike{
+    0%  {transform:translateY(-70px) rotate(-55deg);opacity:0;}
+    18% {opacity:1;}
+    40% {transform:translateY(0) rotate(-40deg);}
+    55% {transform:translateY(0) rotate(0deg);}      /* strike */
+    66% {transform:translateY(0) rotate(-16deg);}    /* rebound */
+    78% {transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(0) rotate(0deg);}
+  }
+  @keyframes gavelRing{
+    0%,54%{opacity:0;transform:scale(.4);}
+    58%  {opacity:1;}
+    100% {opacity:0;transform:scale(7);}
+  }
+  @keyframes gavelFade{0%,80%{opacity:1;}100%{opacity:0;}}
+  @media (prefers-reduced-motion:reduce){
+    .gavel-fx{display:none;}
+    #petitionForm .fld-done.fld-hit{animation:none;}
+  }
 </style>
 </head>
 <body>
@@ -2964,12 +3016,130 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   try{savedLanguage = localStorage.getItem(localeKey);}catch(e){ /* default to Greek */ }
   applyLanguage(['en','fr'].includes(savedLanguage) ? savedLanguage : 'el');
 
+
+  // ---------- completed field: royal-blue fill + falling wooden gavel ----------
+  // When a field has been given a value and the user moves on to the next one,
+  // the field turns royal blue and a wooden gavel drops onto a sound block
+  // beside it, like a gavel striking the lectern. Screen only — the PDF is untouched.
+  const FILL_FIELDS = '#petitionForm input[type=text],#petitionForm input[type=tel],#petitionForm input[type=email],#petitionForm input[type=date],#petitionForm input[type=number],#petitionForm select,#petitionForm textarea';
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const GAVEL_SVG =
+    '<svg class="gv-block" viewBox="0 0 62 20" aria-hidden="true">'+
+      '<defs><linearGradient id="gvBlk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A2B"/><stop offset="1" stop-color="#4E2F14"/></linearGradient></defs>'+
+      '<ellipse cx="31" cy="6" rx="30" ry="5" fill="#A8743F"/>'+
+      '<path d="M1 6v8c0 2.8 13.4 5 30 5s30-2.2 30-5V6c0 2.8-13.4 5-30 5S1 8.8 1 6z" fill="url(#gvBlk)"/>'+
+    '</svg>'+
+    '<svg class="gv-gavel" viewBox="0 0 110 80" aria-hidden="true">'+
+      '<defs>'+
+        '<linearGradient id="gvHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B07A43"/><stop offset=".5" stop-color="#8B5A2B"/><stop offset="1" stop-color="#5A3517"/></linearGradient>'+
+        '<linearGradient id="gvHandle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A06A36"/><stop offset="1" stop-color="#5E3818"/></linearGradient>'+
+      '</defs>'+
+      // handle: from the head (centre ~x=59) out to the pivot at (96,60)
+      '<rect x="56" y="56" width="44" height="7" rx="3.5" fill="url(#gvHandle)"/>'+
+      // head: barrel sitting directly above the sound block's centre (x=59)
+      '<rect x="46" y="40" width="26" height="38" rx="5" fill="url(#gvHead)"/>'+
+      '<rect x="46" y="44" width="26" height="3" fill="#D8BE7C"/>'+
+      '<rect x="46" y="71" width="26" height="3" fill="#D8BE7C"/>'+
+      '<rect x="49" y="40" width="4" height="38" rx="2" fill="#ffffff" opacity=".18"/>'+
+    '</svg>'+
+    '<span class="gv-ring"></span>';
+
+  // Wooden "knock" synthesised with Web Audio (no audio file needed):
+  // a low thump plus a short band-passed noise click, both decaying fast.
+  let knockCtx = null;
+  function getKnockCtx(){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    if(!knockCtx){ try{ knockCtx = new AC(); }catch(e){ return null; } }
+    if(knockCtx.state === 'suspended'){ knockCtx.resume().catch(()=>{}); }
+    return knockCtx;
+  }
+  // browsers only allow sound after a user gesture: unlock on the first tap/key
+  ['pointerdown','touchstart','keydown'].forEach(ev=>
+    window.addEventListener(ev, ()=>{ getKnockCtx(); }, {once:true, passive:true}));
+  function playKnock(delaySec){
+    const ctx = getKnockCtx();
+    if(!ctx) return;
+    const t = ctx.currentTime + (delaySec || 0);
+    const out = ctx.createGain();
+    out.gain.value = 0.9;
+    out.connect(ctx.destination);
+
+    // body of the strike: pitched-down sine thump
+    const osc = ctx.createOscillator();
+    const og = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(190, t);
+    osc.frequency.exponentialRampToValueAtTime(70, t + 0.12);
+    og.gain.setValueAtTime(0.0001, t);
+    og.gain.exponentialRampToValueAtTime(0.8, t + 0.004);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    osc.connect(og).connect(out);
+    osc.start(t); osc.stop(t + 0.2);
+
+    // woody click: short noise burst through a band-pass filter
+    const len = Math.floor(ctx.sampleRate * 0.06);
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for(let i=0;i<len;i++){ data[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3); }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 1.4;
+    const ng = ctx.createGain();
+    ng.gain.value = 0.7;
+    noise.connect(bp).connect(ng).connect(out);
+    noise.start(t);
+  }
+
+  let gavelEl = null;
+  function dropGavel(field){
+    if(reduceMotion) return;
+    if(gavelEl){ gavelEl.remove(); gavelEl = null; }
+    const r = field.getBoundingClientRect();
+    if(r.bottom < 0 || r.top > window.innerHeight) return;
+    const fx = document.createElement('div');
+    fx.className = 'gavel-fx';
+    fx.setAttribute('aria-hidden','true');
+    fx.innerHTML = GAVEL_SVG;
+    // sound block rests on the right end of the field, just above its bottom edge
+    fx.style.left = (window.scrollX + Math.max(4, Math.min(window.innerWidth - 114, r.right - 104))) + 'px';
+    fx.style.top  = (window.scrollY + r.top + r.height/2 - 88) + 'px';
+    document.body.appendChild(fx);
+    gavelEl = fx;
+    playKnock(0.52);   // lands with the strike frame of the animation (55% of .95s)
+    field.classList.remove('fld-hit'); void field.offsetWidth; field.classList.add('fld-hit');
+    setTimeout(()=>{ field.classList.remove('fld-hit'); if(gavelEl === fx){ fx.remove(); gavelEl = null; } }, 1300);
+  }
+  function syncFilled(el){ el.classList.toggle('fld-done', !!String(el.value).trim()); }
+  function refreshFilledMarks(){ document.querySelectorAll(FILL_FIELDS).forEach(syncFilled); }
+
+  const petitionFormEl = document.getElementById('petitionForm');
+  petitionFormEl.addEventListener('focusin', e=>{
+    if(e.target.matches && e.target.matches(FILL_FIELDS)) e.target.dataset.v0 = e.target.value;
+  });
+  petitionFormEl.addEventListener('focusout', e=>{
+    const el = e.target;
+    if(!(el.matches && el.matches(FILL_FIELDS))) return;
+    const hasValue = !!String(el.value).trim();
+    syncFilled(el);
+    if(hasValue && el.value !== el.dataset.v0) dropGavel(el);
+  });
+  petitionFormEl.addEventListener('input', e=>{
+    const el = e.target;
+    if(el.matches && el.matches(FILL_FIELDS) && !String(el.value).trim()) el.classList.remove('fld-done');
+  });
+  // fields filled in by code (e.g. picking a Lodge fills its number) turn blue too, without the gavel
+  petitionFormEl.addEventListener('change', refreshFilledMarks);
+  refreshFilledMarks();
+
   (async function restoreDraftOnLoad(){
     const raw = await storageGet(DRAFT_KEY);
     if(!raw) return;
     try{
       const draft = JSON.parse(raw);
       applyDraft(draft);
+      refreshFilledMarks();
       draftRestored = true;
       updateDraftStatus();
     }catch(e){ /* corrupted draft — ignore silently */ }
