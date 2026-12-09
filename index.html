@@ -387,6 +387,10 @@
       <input type="text" id="glosses" placeholder="π.χ. Αγγλικά, Γαλλικά">
     </div>
     <div class="field">
+      <label for="epaggelma">Επάγγελμα – Επαγγελματική Δραστηριότητα</label>
+      <input type="text" id="epaggelma" placeholder="π.χ. Ιδιωτικός Υπάλληλος – Λογιστής" required>
+    </div>
+    <div class="field">
       <label for="kinito">Κινητό Τηλέφωνο</label>
       <input type="tel" id="kinito" inputmode="tel" placeholder="π.χ. 6971234567" required>
     </div>
@@ -620,7 +624,8 @@
             <div class="dl pd" style="margin:0 132px 4px 0;"><span><b>Πατρώνυμο:</b> <span id="p_patronymo"></span></span><span class="f"></span></div>
             <div class="dl pd" style="margin:0 132px 4px 0;"><span><b>Ημ. Γέννησης:</b> <span id="p_gennisi"></span></span><span class="f"></span></div>
             <div class="dl pd" style="margin:0 132px 4px 0;"><span><b>Τόπος Γέννησης:</b> <span id="p_topos"></span></span><span class="f"></span></div>
-            <div class="dl pd" style="margin:0 132px 0 0;"><span><b>Ξένες Γλώσσες:</b> <span id="p_glosses"></span></span><span class="f"></span></div>
+            <div class="dl pd" style="margin:0 132px 4px 0;"><span><b>Ξένες Γλώσσες:</b> <span id="p_glosses"></span></span><span class="f"></span></div>
+            <div class="dl pd" style="margin:0;"><span><b>Επάγγελμα / Δραστηριότητα:</b> <span id="p_epaggelma"></span></span><span class="f"></span></div>
           </div>
         </div>
 
@@ -1327,6 +1332,18 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       "Place of birth",
       "Lieu de naissance"
     ],
+    "Επάγγελμα – Επαγγελματική Δραστηριότητα": [
+      "Occupation – Professional activity",
+      "Profession – Activité professionnelle"
+    ],
+    "Το Επάγγελμα – Επαγγελματική Δραστηριότητα": [
+      "Occupation – Professional activity",
+      "Profession – Activité professionnelle"
+    ],
+    "π.χ. Ιδιωτικός Υπάλληλος – Λογιστής": [
+      "e.g. Private-sector employee – Accountant",
+      "p. ex. Salarié du secteur privé – Comptable"
+    ],
     "Ξένες Γλώσσες": [
       "Foreign languages",
       "Langues étrangères"
@@ -1598,6 +1615,10 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     "Τόπος Γέννησης:": [
       "Place of birth:",
       "Lieu de naissance :"
+    ],
+    "Επάγγελμα / Δραστηριότητα:": [
+      "Occupation / Professional activity:",
+      "Profession / Activité professionnelle :"
     ],
     "Ξένες Γλώσσες:": [
       "Foreign languages:",
@@ -2384,7 +2405,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   // ---------- progress ----------
   const requiredIds = ['stoaName','eponymo','onoma','patronymo','kinito','email'];
   const allTracked = ['stoaName','stoaArith','stoaPerif','eponymo','onoma','patronymo','gennisi','topos',
-    'kinito','email','odos','arithKat','poli','takKod','tilKat','glosses'];
+    'kinito','email','odos','arithKat','poli','takKod','tilKat','glosses','epaggelma'];
   function updateProgress(){
     let filled = 0;
     allTracked.forEach(id=>{ if(val(id)) filled++; });
@@ -2413,6 +2434,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
       ['gennisi','Η Ημερομηνία Γέννησης'],
       ['topos','Ο Τόπος Γέννησης'],
       // 'glosses' intentionally omitted — Ξένες Γλώσσες is optional, empty is accepted
+      ['epaggelma','Το Επάγγελμα – Επαγγελματική Δραστηριότητα'],
       ['kinito','Το Κινητό Τηλέφωνο'],
       ['email','Το e-mail'],
       ['odos','Η Οδός Κατοικίας'],
@@ -2490,6 +2512,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     $('p_gennisi').textContent = fmtDate(val('gennisi'));
     $('p_topos').textContent = val('topos');
     $('p_glosses').textContent = val('glosses');
+    $('p_epaggelma').textContent = val('epaggelma');
 
     $('p_proposed').textContent = proposedYes.checked ? tr('ΝΑΙ') : tr('ΟΧΙ');
     $('p_proposedStoa').textContent = proposedYes.checked ? val('proposedStoa') : '—';
@@ -2529,7 +2552,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 
     ['p_stoa','p_stoaArith','p_stoaPerif','p_eponymo','p_onoma','p_patronymo',
      'p_kinito','p_email','p_odos','p_arithKat','p_takKod','p_poli','p_tilKat',
-     'p_gennisi','p_topos','p_glosses','p_proposed','p_proposedStoa',
+     'p_gennisi','p_topos','p_glosses','p_epaggelma','p_proposed','p_proposedStoa',
      'p_declar','p_gdpr','p_type','p_date'
     ].forEach(id => { const el = $(id); if(el) el.textContent = ''; });
 
@@ -2855,7 +2878,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
   }
 
   const DRAFT_FIELD_IDS = [
-    'stoaName','stoaArith','stoaPerif','eponymo','onoma','patronymo','topos','glosses',
+    'stoaName','stoaArith','stoaPerif','eponymo','onoma','patronymo','topos','glosses','epaggelma',
     'kinito','email','odos','arithKat','poli','takKod','tilKat',
     'proposedStoa','adoptStoa','adoptArith','dateMyisi','stoaMyisi','arithMyisi','titlosMeg',
     'dateEtairos','dateDidaskalos','periodSev','periodEp','appDate',
