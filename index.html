@@ -310,33 +310,34 @@
   @keyframes gavelFade{0%,80%{opacity:1;}100%{opacity:0;}}
   /* golden G that flares out with rays at the moment of the strike */
   .theta-fx{position:absolute;z-index:10000;width:150px;height:150px;margin:-75px 0 0 -75px;
-    pointer-events:none;opacity:0;animation:thetaLife 1.05s ease .52s forwards;}
+    pointer-events:none;opacity:0;animation:thetaLife 2.1s ease .52s forwards;}
   .theta-fx .th-rays{position:absolute;inset:0;transform-origin:50% 50%;
-    animation:thetaRays 1.05s ease-out .52s forwards;}
+    animation:thetaRays 2.1s ease-out .52s forwards;}
   .theta-fx .th-letter{position:absolute;left:0;top:0;width:150px;height:150px;
     display:flex;align-items:center;justify-content:center;
     font-family:'NGLG Serif',Georgia,'Times New Roman',serif;font-weight:700;font-size:44px;line-height:1;
     color:#F4D77A;text-shadow:0 1px 0 #7A5A1E,0 0 8px rgba(244,215,122,.75);
     padding-bottom:2px;box-sizing:border-box;
-    animation:thetaLetter 1.05s cubic-bezier(.2,.9,.3,1.2) .52s forwards;}
+    animation:thetaLetter 2.1s cubic-bezier(.2,.9,.3,1.2) .52s forwards;}
   .theta-fx .th-letter::before{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;
     margin:-31px 0 0 -31px;border-radius:50%;z-index:-1;
     background:radial-gradient(circle at 50% 38%,#24407A 0,#152A4E 60%,#0D1B33 100%);
     border:2.5px solid #D8BE7C;box-shadow:0 0 0 2px rgba(13,27,51,.35),0 0 18px 4px rgba(244,215,122,.65);}
   .theta-fx .th-letter{isolation:isolate;}
-  @keyframes thetaLife{0%{opacity:0;}8%{opacity:1;}78%{opacity:1;}100%{opacity:0;}}
+  @keyframes thetaLife{0%{opacity:0;}4%{opacity:1;}88%{opacity:1;}100%{opacity:0;}}
   @keyframes thetaLetter{
     0%  {transform:scale(.2);}
-    22% {transform:scale(1.18);}
-    38% {transform:scale(1);}
-    78% {transform:scale(1);opacity:1;}
+    11% {transform:scale(1.18);}
+    19% {transform:scale(1);}
+    88% {transform:scale(1);opacity:1;}
     100%{transform:scale(1.35);opacity:0;}
   }
   @keyframes thetaRays{
     0%  {transform:scale(.25) rotate(0deg);opacity:0;}
-    15% {opacity:1;}
-    70% {transform:scale(1) rotate(35deg);opacity:.95;}
-    100%{transform:scale(1.6) rotate(55deg);opacity:0;}
+    8%  {opacity:1;}
+    20% {transform:scale(1) rotate(12deg);}
+    85% {transform:scale(1) rotate(60deg);opacity:.95;}
+    100%{transform:scale(1.6) rotate(80deg);opacity:0;}
   }
   @media (prefers-reduced-motion:reduce){
     .theta-fx{display:none;}
@@ -3179,7 +3180,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     fx.style.top  = (window.scrollY + r.top + r.height/2 - 6) + 'px';
     document.body.appendChild(fx);
     thetaEl = fx;
-    setTimeout(()=>{ if(thetaEl === fx){ fx.remove(); thetaEl = null; } }, 1700);
+    setTimeout(()=>{ if(thetaEl === fx){ fx.remove(); thetaEl = null; } }, 2800);
   }
 
   let gavelEl = null;
