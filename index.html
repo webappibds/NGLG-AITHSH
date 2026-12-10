@@ -308,7 +308,7 @@
     100% {opacity:0;transform:scale(7);}
   }
   @keyframes gavelFade{0%,80%{opacity:1;}100%{opacity:0;}}
-  /* golden Θ that flares out with rays at the moment of the strike */
+  /* golden G that flares out with rays at the moment of the strike */
   .theta-fx{position:absolute;z-index:10000;width:150px;height:150px;margin:-75px 0 0 -75px;
     pointer-events:none;opacity:0;animation:thetaLife 1.05s ease .52s forwards;}
   .theta-fx .th-rays{position:absolute;inset:0;transform-origin:50% 50%;
@@ -3153,7 +3153,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     noise.start(t);
   }
 
-  // 16 golden rays, alternating long/short, around the Θ
+  // 16 golden rays, alternating long/short, around the G
   const THETA_RAYS = (()=>{
     let r = '';
     for(let i=0;i<16;i++){
@@ -3173,7 +3173,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     const fx = document.createElement('div');
     fx.className = 'theta-fx';
     fx.setAttribute('aria-hidden','true');
-    fx.innerHTML = THETA_RAYS + '<div class="th-letter">Θ</div>';
+    fx.innerHTML = THETA_RAYS + '<div class="th-letter">G</div>';
     // centred on the field, a little above it
     fx.style.left = (window.scrollX + r.left + r.width/2) + 'px';
     fx.style.top  = (window.scrollY + r.top + r.height/2 - 6) + 'px';
@@ -3198,7 +3198,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
     document.body.appendChild(fx);
     gavelEl = fx;
     playKnock(0.52);   // lands with the strike frame of the animation (55% of .95s)
-    flashTheta(field); // Θ flares out with rays at the same moment (CSS delay .52s)
+    flashTheta(field); // G flares out with rays at the same moment (CSS delay .52s)
     field.classList.remove('fld-hit'); void field.offsetWidth; field.classList.add('fld-hit');
     setTimeout(()=>{ field.classList.remove('fld-hit'); if(gavelEl === fx){ fx.remove(); gavelEl = null; } }, 1300);
   }
